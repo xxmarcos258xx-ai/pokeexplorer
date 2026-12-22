@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PokéExplorer</title>
+</head>
+<body>
+  <h1>PokéExplorer</h1>
+  <p id="estado">Conectando...</p>
+
+  <script>
+    const estado = document.getElementById('estado');
+
+    fetch('/api/health')
+      .then((res) => res.json())
+      .then((data) => estado.textContent = `Backend: ${data.status}`)
+      .catch(() => estado.textContent = 'No se pudo conectar');
+  </script>
+</body>
+</html>
