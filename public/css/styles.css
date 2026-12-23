@@ -64,3 +64,13 @@ dialog ul {
   list-style: none;
   padding: 0;
 }
+#favoritos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+#favoritos .tarjeta {
+  width: 160px;
+}

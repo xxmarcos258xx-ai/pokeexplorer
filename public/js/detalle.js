@@ -41,6 +41,7 @@ function mostrarDetalle(p) {
     crearElemento('h3', 'Cadena evolutiva'),
     crearElemento('p', cadena)
   );
+  agregarBotonFavorito(p);
 }
 
 async function abrirDetalle(id) {
@@ -62,7 +63,6 @@ async function abrirDetalle(id) {
   }
 }
 
-// catalogo ya existe en app.js
 catalogo.addEventListener('click', (evento) => {
   const tarjeta = evento.target.closest('.tarjeta');
   if (!tarjeta) return;
