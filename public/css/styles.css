@@ -74,3 +74,5 @@ dialog ul {
 #favoritos .tarjeta {
   width: 160px;
 }
+#equipo{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#equipo .tarjeta{width:160px}

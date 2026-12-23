@@ -27,17 +27,17 @@ export async function obtenerPokemon(id) {
     nombre: p.name,
     imagen: p.sprites.other['official-artwork'].front_default,
     tipos: p.types.map((t) => t.type.name),
+    estadisticas: p.stats.map((s) => ({ nombre: s.stat.name, valor: s.base_stat })),
   };
 }
 
-// Nombres y números de todos, o de un solo tipo
 async function obtenerIndice(tipo) {
   const datos = await consultar(tipo ? `/type/${tipo}` : '/pokemon?limit=100000');
   const lista = tipo ? datos.pokemon.map((e) => e.pokemon) : datos.results;
 
   return lista
     .map((p) => ({ nombre: p.name, id: Number(p.url.split('/').at(-2)) }))
-    .filter((p) => p.id < 10000); // excluye formas alternativas
+    .filter((p) => p.id < 10000);
 }
 
 export async function listarPokemon(pagina = 1, limite = 20, busqueda = '', tipo = '') {
@@ -66,7 +66,6 @@ export async function listarTipos() {
     .filter((n) => !['unknown', 'shadow', 'stellar'].includes(n));
 }
 
-// Recorre la cadena evolutiva y la agrupa por etapas
 function obtenerEtapas(nodo, nivel = 0, etapas = []) {
   etapas[nivel] ??= [];
   etapas[nivel].push({
@@ -84,10 +83,9 @@ export async function obtenerDetalle(id) {
 
   return {
     ...(await obtenerPokemon(id)),
-    altura: p.height / 10, // metros
-    peso: p.weight / 10, // kilogramos
+    altura: p.height / 10,
+    peso: p.weight / 10,
     habilidades: p.abilities.map((a) => a.ability.name),
-    estadisticas: p.stats.map((s) => ({ nombre: s.stat.name, valor: s.base_stat })),
     evoluciones: obtenerEtapas(cadena.chain),
   };
 }
