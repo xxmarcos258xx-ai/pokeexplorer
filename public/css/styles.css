@@ -1,0 +1,36 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #f2f4f8;
+  text-align: center;
+}
+
+#catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 8px #0002;
+  text-transform: capitalize;
+}
+
+.tarjeta img {
+  width: 100%;
+}
+
+nav {
+  margin: 24px;
+}
+
+button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
