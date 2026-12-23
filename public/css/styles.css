@@ -34,3 +34,33 @@ button {
   padding: 8px 16px;
   cursor: pointer;
 }
+.tarjeta {
+  cursor: pointer;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+}
+
+dialog {
+  width: min(360px, 85vw);
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 32px #0005;
+}
+
+dialog::backdrop {
+  background: #0008;
+}
+
+dialog h2,
+dialog li {
+  text-transform: capitalize;
+}
+
+dialog ul {
+  list-style: none;
+  padding: 0;
+}

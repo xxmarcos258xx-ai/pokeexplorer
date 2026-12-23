@@ -3,7 +3,6 @@ import * as servicio from '../services/pokeapi.service.js';
 const esEnteroPositivo = (valor) => /^[1-9]\d*$/.test(valor);
 const esTipoValido = (valor) => /^[a-z]+$/.test(valor);
 
-// Función común para el listado y el filtro por tipo
 async function responderLista(req, res, tipo) {
   const { page = '1', search = '' } = req.query;
 
@@ -39,5 +38,5 @@ export async function consultarUno(req, res) {
     return res.status(400).json({ error: 'ID inválido' });
   }
 
-  res.json(await servicio.obtenerPokemon(Number(id)));
+  res.json(await servicio.obtenerDetalle(Number(id)));
 }

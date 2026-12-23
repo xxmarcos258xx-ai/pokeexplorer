@@ -65,3 +65,29 @@ export async function listarTipos() {
     .map((t) => t.name)
     .filter((n) => !['unknown', 'shadow', 'stellar'].includes(n));
 }
+
+// Recorre la cadena evolutiva y la agrupa por etapas
+function obtenerEtapas(nodo, nivel = 0, etapas = []) {
+  etapas[nivel] ??= [];
+  etapas[nivel].push({
+    id: Number(nodo.species.url.split('/').at(-2)),
+    nombre: nodo.species.name,
+  });
+  nodo.evolves_to.forEach((hijo) => obtenerEtapas(hijo, nivel + 1, etapas));
+  return etapas;
+}
+
+export async function obtenerDetalle(id) {
+  const p = await consultar(`/pokemon/${id}`);
+  const especie = await consultar(p.species.url.replace(BASE_URL, ''));
+  const cadena = await consultar(especie.evolution_chain.url.replace(BASE_URL, ''));
+
+  return {
+    ...(await obtenerPokemon(id)),
+    altura: p.height / 10, // metros
+    peso: p.weight / 10, // kilogramos
+    habilidades: p.abilities.map((a) => a.ability.name),
+    estadisticas: p.stats.map((s) => ({ nombre: s.stat.name, valor: s.base_stat })),
+    evoluciones: obtenerEtapas(cadena.chain),
+  };
+}
