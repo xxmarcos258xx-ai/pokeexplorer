@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import pokemonRoutes from './routes/pokemon.routes.js';
+import typesRoutes from './routes/types.routes.js';
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/pokemon', pokemonRoutes);
+app.use('/api/types', typesRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Ruta no encontrada' });

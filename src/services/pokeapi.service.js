@@ -1,7 +1,6 @@
 const BASE_URL = 'https://pokeapi.co/api/v2';
 const cache = new Map();
 
-// Consulta PokéAPI y recuerda la respuesta
 async function consultar(ruta) {
   if (cache.has(ruta)) return cache.get(ruta);
 
@@ -20,7 +19,6 @@ async function consultar(ruta) {
   return datos;
 }
 
-// Devuelve solo los datos que necesita el catálogo
 export async function obtenerPokemon(id) {
   const p = await consultar(`/pokemon/${id}`);
 
@@ -32,13 +30,38 @@ export async function obtenerPokemon(id) {
   };
 }
 
-export async function listarPokemon(pagina = 1, limite = 20) {
-  const offset = (pagina - 1) * limite;
-  const lista = await consultar(`/pokemon?limit=${limite}&offset=${offset}`);
+// Nombres y números de todos, o de un solo tipo
+async function obtenerIndice(tipo) {
+  const datos = await consultar(tipo ? `/type/${tipo}` : '/pokemon?limit=100000');
+  const lista = tipo ? datos.pokemon.map((e) => e.pokemon) : datos.results;
 
+  return lista
+    .map((p) => ({ nombre: p.name, id: Number(p.url.split('/').at(-2)) }))
+    .filter((p) => p.id < 10000); // excluye formas alternativas
+}
+
+export async function listarPokemon(pagina = 1, limite = 20, busqueda = '', tipo = '') {
+  const texto = busqueda.trim().toLowerCase();
+  let indice = await obtenerIndice(tipo);
+
+  if (texto) {
+    indice = indice.filter((p) =>
+      /^\d+$/.test(texto) ? p.id === Number(texto) : p.nombre.includes(texto)
+    );
+  }
+
+  const inicio = (pagina - 1) * limite;
   const resultados = await Promise.all(
-    lista.results.map((p) => obtenerPokemon(p.name))
+    indice.slice(inicio, inicio + limite).map((p) => obtenerPokemon(p.id))
   );
 
-  return { pagina, total: lista.count, resultados };
+  return { pagina, total: indice.length, resultados };
+}
+
+export async function listarTipos() {
+  const datos = await consultar('/type');
+
+  return datos.results
+    .map((t) => t.name)
+    .filter((n) => !['unknown', 'shadow', 'stellar'].includes(n));
 }
